@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فوؤ نونييييييي ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9ec9 0%, #ffb7e1 25%, #ffc9e8 50%, #ffdff0 75%, #fff0f9 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            cursor: crosshair;
+            position: relative;
+        }
+        
+        /* Hello Kitty background elements */
+        .hello-kitty-bg {
+            position: fixed;
+            opacity: 0.85;
+            z-index: 1;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .kitty-1 {
+            top: 10%;
+            right: 5%;
+            width: 120px;
+            animation-delay: 0s;
+        }
+        
+        .kitty-2 {
+            top: 35%;
+            left: 8%;
+            width: 100px;
+            animation-delay: 2s;
+        }
+        
+        .kitty-3 {
+            bottom: 25%;
+            right: 15%;
+            width: 140px;
+            animation-delay: 4s;
+        }
+        
+        .kitty-4 {
+            bottom: 10%;
+            left: 20%;
+            width: 90px;
+            animation-delay: 6s;
+        }
+        
+        .kitty-5 {
+            top: 20%;
+            left: 35%;
+            width: 80px;
+            animation-delay: 1s;
+        }
+        
+        .kitty-6 {
+            top: 60%;
+            right: 25%;
+            width: 110px;
+            animation-delay: 3s;
+        }
+        
+        .kitty-7 {
+            bottom: 40%;
+            left: 50%;
+            width: 75px;
+            animation-delay: 5s;
+        }
+        
+        .kitty-8 {
+            top: 45%;
+            right: 40%;
+            width: 85px;
+            animation-delay: 7s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(2deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(-2deg); }
+        }
+        
+        /* Drawing canvas */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            cursor: crosshair;
+        }
+        
+        /* Header with title and controls */
+        .header {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 20;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            border: 3px solid #ff69b4;
+            max-width: 90%;
+            margin: 0 auto;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            color: #ff1493;
+            text-shadow: 3px 3px 0 #ffb6c1, 6px 6px 0 rgba(0,0,0,0.1);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #ff1493, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: "🎀";
+            position: absolute;
+            left: -15px;
+            top: -15px;
+            font-size: 1.8rem;
+        }
+        
+        h1::before {
+            content: "🎀";
+            position: absolute;
+            right: -15px;
+            top: -15px;
+            font-size: 1.8rem;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #ff69b4;
+            margin-top: 8px;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.7);
+        }
+        
+        /* Drawing controls */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 20;
+            flex-wrap: wrap;
+        }
+        
+        .color-picker, .brush-size, .action-btn {
+            background: white;
+            border: 3px solid #ff69b4;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #ff1493;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .color-picker:hover, .brush-size:hover, .action-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+        }
+        
+        .color-picker::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+        
+        .color-picker.pink::after { background: #ff69b4; }
+        .color-picker.red::after { background: #ff1493; }
+        .color-picker.blue::after { background: #87cefa; }
+        .color-picker.yellow::after { background: #ffd700; }
+        .color-picker.green::after { background: #90ee90; }
+        .color-picker.purple::after { background: #da70d6; }
+        .color-picker.black::after { background: #333; }
+        .color-picker.white::after { 
+            background: white; 
+            border: 2px solid #ff69b4;
+        }
+        
+        .brush-size::after {
+            content: "";
+            position: absolute;
+            background: #ff69b4;
+            border-radius: 50%;
+            width: 60%;
+            height: 60%;
+        }
+        
+        .brush-size.small::after {
+            width: 30%;
+            height: 30%;
+        }
+        
+        .brush-size.large::after {
+            width: 80%;
+            height: 80%;
+        }
+        
+        .action-btn {
+            width: 65px;
+            background: linear-gradient(to bottom, #ff9ec9, #ff69b4);
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 0 #e65ca8;
+        }
+        
+        .action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #e65ca8;
+        }
+        
+        .action-btn.clear {
+            background: linear-gradient(to bottom, #ffb7e1, #ff69b4);
+        }
+        
+        .action-btn.save {
+            background: linear-gradient(to bottom, #ffdff0, #ffb6c1);
+            color: #ff1493;
+        }
+        
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            opacity: 0.8;
+            animation: floatHeart 6s infinite ease-in-out;
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-20px) rotate(15deg); opacity: 1; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+        }
+        
+        /* Message box */
+        .message-box {
+            position: fixed;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 3px solid #ff69b4;
+            border-radius: 25px;
+            padding: 15px 30px;
+            z-index: 20;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            max-width: 85%;
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ff1493;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(255, 105, 180, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 105, 180, 0); }
+        }
+        
+        /* Ribbon decoration */
+        .ribbon {
+            position: fixed;
+            z-index: 15;
+            opacity: 0.9;
+        }
+        
+        .ribbon-top-left {
+            top: -15px;
+            left: -40px;
+            width: 150px;
+            transform: rotate(-45deg);
+        }
+        
+        .ribbon-top-right {
+            top: -15px;
+            right: -40px;
+            width: 150px;
+            transform: rotate(45deg);
+        }
+        
+        .ribbon-bottom-left {
+            bottom: -15px;
+            left: -40px;
+            width: 150px;
+            transform: rotate(45deg);
+        }
+        
+        .ribbon-bottom-right {
+            bottom: -15px;
+            right: -40px;
+            width: 150px;
+            transform: rotate(-45deg);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .controls {
+                gap: 12px;
+                bottom: 20px;
+            }
+            
+            .color-picker, .brush-size, .action-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+            
+            .action-btn {
+                width: 55px;
+                font-size: 1.2rem;
+            }
+            
+            .message-box {
+                font-size: 1.2rem;
+                bottom: 100px;
+                padding: 10px 20px;
+            }
+            
+            .hello-kitty-bg {
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hello Kitty background decorations -->
+    <img src="D:\projects\renada 2025_12_31\2\14\download (2).jfif" class="hello-kitty-bg kitty-1" alt="Hello Kitty">
+    <img src="D:\projects\renada 2025_12_31\2\14\download (2).jfif" class="hello-kitty-bg kitty-2" alt="Hello Kitty">
+    <img src="D:\projects\renada 2025_12_31\2\14\download (2).jfif" class="hello-kitty-bg kitty-3" alt="Hello Kitty">
+    <img src="D:\projects\renada 2025_12_31\2\14\download (2).jfif" class="hello-kitty-bg kitty-4" alt="Hello Kitty">
+    <img src="D:\projects\renada 2025_12_31\2\14\download (2).jfif" class="hello-kitty-bg kitty-5" alt="Hello Kitty">
+    <img src="D:\projects\renada 2025_12_31\2\14\download (2).jfif" class="hello-kitty-bg kitty-6" alt="Hello Kitty">
+    <img src="D:\projects\renada 2025_12_31\2\14\download (2).jfif" class="hello-kitty-bg kitty-7" alt="Hello Kitty">
+    <img src="D:\projects\renada 2025_12_31\2\14\download (2).jfif" class="hello-kitty-bg kitty-8" alt="Hello Kitty">
+    
+    <!-- Ribbons -->
+    <img src="D:\projects\renada 2025_12_31\2\14\Cutesy cat.jfif" class="ribbon ribbon-top-left" alt="Ribbon">
+    <img src="D:\projects\renada 2025_12_31\2\14\Cutesy cat.jfif" class="ribbon ribbon-top-right" alt="Ribbon">
+    <img src="D:\projects\renada 2025_12_31\2\14\Cutesy cat.jfif" class="ribbon ribbon-bottom-left" alt="Ribbon">
+    <img src="D:\projects\renada 2025_12_31\2\14\Cutesy cat.jfif" class="ribbon ribbon-bottom-right" alt="Ribbon">
+    
+    <!-- Header with title -->
+    <div class="header">
+        <h1>لاففف يووو نونييييي ❤️</h1>
+        <div class="subtitle">سكتش رسم اهي ارسمي و سيفي علي تلفونك هعهع!</div>
+    </div>
+    
+    <!-- Drawing canvas -->
+    <canvas id="drawing-canvas"></canvas>
+    
+    <!-- Drawing controls -->
+    <div class="controls">
+        <div class="color-picker pink" data-color="#ff69b4"></div>
+        <div class="color-picker red" data-color="#ff1493"></div>
+        <div class="color-picker blue" data-color="#87cefa"></div>
+        <div class="color-picker yellow" data-color="#ffd700"></div>
+        <div class="color-picker green" data-color="#90ee90"></div>
+        <div class="color-picker purple" data-color="#da70d6"></div>
+        <div class="color-picker black" data-color="#333333"></div>
+        <div class="color-picker white" data-color="#ffffff"></div>
+        
+        <div class="brush-size small" data-size="3"></div>
+        <div class="brush-size medium" data-size="8" style="background: #ff69b4; color: white;">خفيف</div>
+        <div class="brush-size large" data-size="15"></div>
+        
+        <div class="action-btn clear" id="clear-btn">دليت</div>
+        <div class="action-btn save" id="save-btn">نزليهاا</div>
+    </div>
+    
+    <!-- Message box -->
+    <div class="message-box">
+بحبك يكوتيييييييي    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create floating hearts
+            for (let i = 0; i < 25; i++) {
+                createFloatingHeart();
+            }
+            
+            // Setup canvas
+            const canvas = document.getElementById('drawing-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            
+            // Drawing variables
+            let isDrawing = false;
+            let lastX = 0;
+            let lastY = 0;
+            let currentColor = '#ff69b4';
+            let currentSize = 8;
+            
+            // Setup canvas context
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = currentColor;
+            ctx.lineWidth = currentSize;
+            
+            // Event listeners for drawing
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // Touch support
+            canvas.addEventListener('touchstart', handleTouchStart);
+            canvas.addEventListener('touchmove', handleTouchMove);
+            canvas.addEventListener('touchend', stopDrawing);
+            
+            function startDrawing(e) {
+                isDrawing = true;
+                [lastX, lastY] = [e.offsetX, e.offsetY];
+            }
+            
+            function draw(e) {
+                if (!isDrawing) return;
+                
+                ctx.strokeStyle = currentColor;
+                ctx.lineWidth = currentSize;
+                
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(e.offsetX, e.offsetY);
+                ctx.stroke();
+                
+                [lastX, lastY] = [e.offsetX, e.offsetY];
+            }
+            
+            function stopDrawing() {
+                isDrawing = false;
+            }
+            
+            function handleTouchStart(e) {
+                if (e.touches.length === 1) {
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    const mouseEvent = new MouseEvent('mousedown', {
+                        clientX: touch.clientX,
+                        clientY: touch.clientY
+                    });
+                    canvas.dispatchEvent(mouseEvent);
+                }
+            }
+            
+            function handleTouchMove(e) {
+                if (e.touches.length === 1) {
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    const mouseEvent = new MouseEvent('mousemove', {
+                        clientX: touch.clientX,
+                        clientY: touch.clientY
+                    });
+                    canvas.dispatchEvent(mouseEvent);
+                }
+            }
+            
+            // Color picker functionality
+            document.querySelectorAll('.color-picker').forEach(picker => {
+                picker.addEventListener('click', () => {
+                    currentColor = picker.dataset.color;
+                    
+                    // Visual feedback
+                    document.querySelectorAll('.color-picker').forEach(p => p.style.transform = 'scale(1)');
+                    picker.style.transform = 'scale(1.25)';
+                });
+            });
+            
+            // Brush size functionality
+            document.querySelectorAll('.brush-size').forEach(sizeBtn => {
+                sizeBtn.addEventListener('click', () => {
+                    currentSize = parseInt(sizeBtn.dataset.size);
+                    
+                    // Visual feedback
+                    document.querySelectorAll('.brush-size').forEach(b => b.style.transform = 'scale(1)');
+                    sizeBtn.style.transform = 'scale(1.25)';
+                });
+            });
+            
+            // Clear button
+            document.getElementById('clear-btn').addEventListener('click', () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Animation feedback
+                const btn = document.getElementById('clear-btn');
+                btn.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    btn.style.transform = 'scale(1)';
+                }, 300);
+            });
+            
+            // Save button
+            document.getElementById('save-btn').addEventListener('click', () => {
+                // Animation feedback
+                const btn = document.getElementById('save-btn');
+                btn.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    btn.style.transform = 'scale(1)';
+                }, 300);
+                
+                // Create a temporary link to download the canvas as image
+                const link = document.createElement('a');
+                link.download = 'hello-kitty-drawing.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // Show save confirmation
+                const messageBox = document.querySelector('.message-box');
+                const originalText = messageBox.textContent;
+                messageBox.textContent = 'تم حفظ رسمتك! 🎀';
+                messageBox.style.backgroundColor = '#ffdff0';
+                
+                setTimeout(() => {
+                    messageBox.textContent = originalText;
+                    messageBox.style.backgroundColor = 'white';
+                }, 3000);
+            });
+            
+            // Create floating hearts
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.innerHTML = '💖';
+                heart.className = 'heart';
+                heart.style.fontSize = `${Math.random() * 2 + 1}rem`;
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                document.body.appendChild(heart);
+                
+                // Remove heart after animation completes
+                setTimeout(() => {
+                    heart.remove();
+                    // Create a new heart to replace it
+                    createFloatingHeart();
+                }, 6000);
+            }
+            
+            // Add some initial drawing to make it more personal
+            setTimeout(() => {
+                // Draw a heart
+                ctx.strokeStyle = '#ff1493';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.moveTo(canvas.width/2, canvas.height/2 + 50);
+                ctx.bezierCurveTo(
+                    canvas.width/2 + 40, canvas.height/2 - 20,
+                    canvas.width/2 + 100, canvas.height/2 + 20,
+                    canvas.width/2, canvas.height/2 + 100
+                );
+                ctx.bezierCurveTo(
+                    canvas.width/2 - 100, canvas.height/2 + 20,
+                    canvas.width/2 - 40, canvas.height/2 - 20,
+                    canvas.width/2, canvas.height/2 + 50
+                );
+                ctx.stroke();
+                
+                // Write a message
+                ctx.font = 'bold 36px "Comic Sans MS", cursive';
+                ctx.fillStyle = '#ff69b4';
+                ctx.textAlign = 'center';
+                ctx.fillText('أحبك أكثر من هالو كيتي!', canvas.width/2, canvas.height/2 + 180);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
